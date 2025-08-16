@@ -45,7 +45,7 @@ export default function List({ items, title, containerStyle }: ListProps) {
           <TouchableOpacity
             key={item.key}
             onPress={item.onPress}
-            activeOpacity={0.5}
+            activeOpacity={0.6}
             style={[
               styles.itemButtonContainer,
               {
@@ -55,7 +55,16 @@ export default function List({ items, title, containerStyle }: ListProps) {
             ]}
           >
             <View style={styles.itemButtonSubContainer}>
-              <View style={styles.iconMargin}>{item.icon}</View>
+              <View 
+                style={[
+                  styles.iconMargin,
+                  {
+                    backgroundColor: `${theme.iconPrimary}10`,
+                  },
+                ]}
+              >
+                {item.icon}
+              </View>
               <Text
                 style={[
                   styles.itemButtonText,
@@ -69,9 +78,15 @@ export default function List({ items, title, containerStyle }: ListProps) {
               {item.rightIcon ?? (
                 <MaterialIcons
                   name="keyboard-arrow-right"
-                  size={30}
+                  size={24}
                   color={theme.verySubtleText}
-                  style={styles.iconMargin}
+                  style={[
+                    styles.iconMargin,
+                    { 
+                      backgroundColor: "transparent",
+                      borderRadius: 0,
+                    }
+                  ]}
                 />
               )}
             </View>
@@ -84,19 +99,30 @@ export default function List({ items, title, containerStyle }: ListProps) {
 
 const styles = StyleSheet.create({
   listTitle: {
-    marginTop: 15,
-    marginBottom: 10,
-    marginHorizontal: 25,
+    marginTop: 18,
+    marginBottom: 12,
+    marginHorizontal: 20,
     fontSize: 14,
+    fontWeight: "600",
+    letterSpacing: 0.5,
+    textTransform: "uppercase",
   },
   listContainer: {
-    marginHorizontal: 10,
-    paddingHorizontal: 5,
-    borderRadius: 10,
+    marginHorizontal: 12,
+    paddingHorizontal: 0,
+    borderRadius: 16,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.08,
+    shadowRadius: 8,
+    elevation: 4,
   },
   itemButtonContainer: {
-    paddingVertical: 15,
-    paddingHorizontal: 10,
+    paddingVertical: 16,
+    paddingHorizontal: 16,
     borderBottomWidth: 1,
   },
   itemButtonSubContainer: {
@@ -105,14 +131,18 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   itemButtonText: {
-    fontSize: 17,
+    fontSize: 16,
     flex: 1,
-    marginLeft: 10,
+    marginLeft: 12,
+    fontWeight: "500",
+    letterSpacing: -0.2,
   },
   iconMargin: {
     marginVertical: -100,
-    width: 24,
+    width: 32,
+    height: 32,
     alignItems: "center",
     justifyContent: "center",
+    borderRadius: 8,
   },
 });

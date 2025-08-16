@@ -12,6 +12,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import { NavigationContainerRef, StackActions } from "@react-navigation/native";
 
 import LoadingSplash from "../../components/UI/LoadingSplash";
+import MaterialTabIcon from "../../components/UI/MaterialTabIcon";
 import { AccountContext } from "../../contexts/AccountContext";
 import { InboxContext } from "../../contexts/InboxContext";
 import { TabSettingsContext } from "../../contexts/SettingsContexts/TabSettingsContext";
@@ -71,6 +72,25 @@ export default function Tabs() {
               backgroundColor: theme.background,
               borderTopWidth: 0,
               transform: [{ translateY: tabBarTranslateY }],
+              shadowColor: "#000",
+              shadowOffset: {
+                width: 0,
+                height: -2,
+              },
+              shadowOpacity: theme.systemModeStyle === "dark" ? 0.3 : 0.1,
+              shadowRadius: 8,
+              elevation: 16,
+              paddingTop: 8,
+              paddingBottom: 8,
+              height: 82,
+            },
+            tabBarItemStyle: {
+              paddingVertical: 4,
+            },
+            tabBarLabelStyle: {
+              fontSize: 12,
+              fontWeight: "500",
+              marginTop: 4,
             },
           }}
           screenListeners={() => ({
@@ -92,11 +112,13 @@ export default function Tabs() {
               title: "Posts",
               headerShown: false,
               tabBarIcon: ({ focused, size }) => (
-                <MaterialCommunityIcons
-                  name="post"
-                  size={size}
-                  color={focused ? theme.iconPrimary : theme.subtleText}
-                />
+                <MaterialTabIcon focused={focused} size={size} theme={theme}>
+                  <MaterialCommunityIcons
+                    name="post"
+                    size={size}
+                    color={focused ? theme.iconPrimary : theme.subtleText}
+                  />
+                </MaterialTabIcon>
               ),
               tabBarActiveTintColor: theme.iconOrTextButton as string,
               tabBarInactiveTintColor: theme.subtleText as string,
@@ -111,11 +133,13 @@ export default function Tabs() {
               title: "Inbox",
               headerShown: false,
               tabBarIcon: ({ focused, size }) => (
-                <Entypo
-                  name="mail"
-                  size={size}
-                  color={focused ? theme.iconPrimary : theme.subtleText}
-                />
+                <MaterialTabIcon focused={focused} size={size} theme={theme}>
+                  <Entypo
+                    name="mail"
+                    size={size}
+                    color={focused ? theme.iconPrimary : theme.subtleText}
+                  />
+                </MaterialTabIcon>
               ),
               tabBarActiveTintColor: theme.iconOrTextButton as string,
               tabBarInactiveTintColor: theme.subtleText as string,
@@ -131,11 +155,13 @@ export default function Tabs() {
               title: currentUser?.userName ?? "Accounts",
               headerShown: false,
               tabBarIcon: ({ focused, size }) => (
-                <MaterialIcons
-                  name="account-circle"
-                  size={size}
-                  color={focused ? theme.iconPrimary : theme.subtleText}
-                />
+                <MaterialTabIcon focused={focused} size={size} theme={theme}>
+                  <MaterialIcons
+                    name="account-circle"
+                    size={size}
+                    color={focused ? theme.iconPrimary : theme.subtleText}
+                  />
+                </MaterialTabIcon>
               ),
               tabBarActiveTintColor: theme.iconOrTextButton as string,
               tabBarInactiveTintColor: theme.subtleText as string,
@@ -152,11 +178,13 @@ export default function Tabs() {
               title: "Search",
               headerShown: false,
               tabBarIcon: ({ focused, size }) => (
-                <AntDesign
-                  name="search1"
-                  size={size}
-                  color={focused ? theme.iconPrimary : theme.subtleText}
-                />
+                <MaterialTabIcon focused={focused} size={size} theme={theme}>
+                  <AntDesign
+                    name="search1"
+                    size={size}
+                    color={focused ? theme.iconPrimary : theme.subtleText}
+                  />
+                </MaterialTabIcon>
               ),
               tabBarActiveTintColor: theme.iconOrTextButton as string,
               tabBarInactiveTintColor: theme.subtleText as string,
@@ -171,11 +199,13 @@ export default function Tabs() {
               title: "Settings",
               headerShown: false,
               tabBarIcon: ({ focused, size }) => (
-                <Ionicons
-                  name="settings-sharp"
-                  size={size}
-                  color={focused ? theme.iconPrimary : theme.subtleText}
-                />
+                <MaterialTabIcon focused={focused} size={size} theme={theme}>
+                  <Ionicons
+                    name="settings-sharp"
+                    size={size}
+                    color={focused ? theme.iconPrimary : theme.subtleText}
+                  />
+                </MaterialTabIcon>
               ),
               tabBarActiveTintColor: theme.iconOrTextButton as string,
               tabBarInactiveTintColor: theme.subtleText as string,

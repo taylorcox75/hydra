@@ -25,6 +25,7 @@ import {
   CustomTheme,
 } from "../../constants/Themes";
 
+import MaterialToolbarButton from "./MaterialToolbarButton";
 import ThemeList from "./Themes/ThemeList";
 
 type MarkdownEditorProps = {
@@ -109,6 +110,9 @@ export default function MarkdownEditor({
           styles.textInput,
           {
             color: theme.text,
+            backgroundColor: theme.tint,
+            borderWidth: 1,
+            borderColor: theme.divider,
           },
         ]}
         placeholder={placeholder}
@@ -121,8 +125,17 @@ export default function MarkdownEditor({
         }}
         scrollEnabled={false}
       />
-      <View style={styles.bottomBar}>
-        <TouchableOpacity
+      <View 
+        style={[
+          styles.bottomBar,
+          {
+            backgroundColor: theme.tint,
+            borderWidth: 1,
+            borderColor: theme.divider,
+          },
+        ]}
+      >
+        <MaterialToolbarButton
           onPress={() => {
             const selectedText = getSelected(text, selection);
             Alert.prompt("URL", undefined, (url: string) => {
@@ -131,30 +144,33 @@ export default function MarkdownEditor({
               );
             });
           }}
+          theme={theme}
         >
-          <AntDesign name="link" size={24} color={theme.iconPrimary} />
-        </TouchableOpacity>
-        <TouchableOpacity
+          <AntDesign name="link" size={20} color={theme.iconPrimary} />
+        </MaterialToolbarButton>
+        <MaterialToolbarButton
           onPress={() => {
             const selectedText = getSelected(text, selection);
             setText((text) =>
               replaceText(text, `**${selectedText}**`, selection),
             );
           }}
+          theme={theme}
         >
-          <FontAwesome name="bold" size={24} color={theme.iconPrimary} />
-        </TouchableOpacity>
-        <TouchableOpacity
+          <FontAwesome name="bold" size={20} color={theme.iconPrimary} />
+        </MaterialToolbarButton>
+        <MaterialToolbarButton
           onPress={() => {
             const selectedText = getSelected(text, selection);
             setText((text) =>
               replaceText(text, `*${selectedText}*`, selection),
             );
           }}
+          theme={theme}
         >
-          <FontAwesome name="italic" size={24} color={theme.iconPrimary} />
-        </TouchableOpacity>
-        <TouchableOpacity
+          <FontAwesome name="italic" size={20} color={theme.iconPrimary} />
+        </MaterialToolbarButton>
+        <MaterialToolbarButton
           onPress={() => {
             if (text === "") {
               // If no text, add a blockquote
@@ -186,41 +202,44 @@ export default function MarkdownEditor({
               });
             }
           }}
+          theme={theme}
         >
-          <Entypo name="quote" size={24} color={theme.iconPrimary} />
-        </TouchableOpacity>
-        <TouchableOpacity
+          <Entypo name="quote" size={20} color={theme.iconPrimary} />
+        </MaterialToolbarButton>
+        <MaterialToolbarButton
           onPress={() => {
             const selectedText = getSelected(text, selection);
             setText((text) =>
               replaceText(text, `~~${selectedText}~~`, selection),
             );
           }}
+          theme={theme}
         >
           <FontAwesome
             name="strikethrough"
-            size={24}
+            size={20}
             color={theme.iconPrimary}
           />
-        </TouchableOpacity>
-        <TouchableOpacity
+        </MaterialToolbarButton>
+        <MaterialToolbarButton
           onPress={() => {
             const selectedText = getSelected(text, selection);
             setText((text) =>
               replaceText(text, `>!${selectedText}!<`, selection),
             );
           }}
+          theme={theme}
         >
-          <FontAwesome name="eye-slash" size={24} color={theme.iconPrimary} />
-        </TouchableOpacity>
+          <FontAwesome name="eye-slash" size={20} color={theme.iconPrimary} />
+        </MaterialToolbarButton>
         {showCustomThemeOption && (
-          <TouchableOpacity onPress={() => setShowThemeModal(true)}>
+          <MaterialToolbarButton onPress={() => setShowThemeModal(true)} theme={theme}>
             <FontAwesome
               name="paint-brush"
-              size={24}
+              size={20}
               color={theme.iconPrimary}
             />
-          </TouchableOpacity>
+          </MaterialToolbarButton>
         )}
       </View>
       <Modal
@@ -269,45 +288,68 @@ export default function MarkdownEditor({
 }
 
 const styles = StyleSheet.create({
-  markdownEditorContainer: {},
+  markdownEditorContainer: {
+    paddingHorizontal: 4,
+  },
   textInput: {
     flex: 1,
     fontSize: 16,
-    paddingHorizontal: 10,
-    marginVertical: 5,
-    minHeight: 100,
+    paddingHorizontal: 16,
+    paddingVertical: 16,
+    marginVertical: 8,
+    minHeight: 120,
+    borderRadius: 12,
+    textAlignVertical: "top",
   },
   bottomBar: {
-    height: 50,
-    marginBottom: 10,
+    height: 56,
+    marginBottom: 8,
+    marginHorizontal: 8,
     flexDirection: "row",
     justifyContent: "space-around",
     alignItems: "center",
+    borderRadius: 28,
+    paddingHorizontal: 8,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 4,
+    elevation: 8,
   },
   modalContainer: {
     flex: 1,
-    borderTopLeftRadius: 20,
-    borderTopRightRadius: 20,
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    marginTop: 20,
   },
   modalHeader: {
     flexDirection: "row",
     justifyContent: "space-between",
     alignItems: "center",
-    padding: 15,
+    padding: 20,
+    paddingBottom: 16,
     borderBottomWidth: 1,
   },
   modalTitle: {
-    fontSize: 20,
-    fontWeight: "bold",
+    fontSize: 22,
+    fontWeight: "600",
+    letterSpacing: -0.5,
   },
   modalExitButton: {
-    fontSize: 18,
+    fontSize: 16,
     fontWeight: "600",
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 20,
   },
   sectionTitle: {
     fontSize: 18,
     fontWeight: "600",
-    padding: 15,
-    paddingBottom: 5,
+    padding: 20,
+    paddingBottom: 8,
+    letterSpacing: -0.3,
   },
 });
