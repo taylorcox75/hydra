@@ -80,33 +80,52 @@ export default function HydraProFeatureList({
 
 const styles = StyleSheet.create({
   featuresContainer: {
-    paddingHorizontal: 0,
+    paddingHorizontal: 4,
   },
   featureItem: {
     flexDirection: "row",
     alignItems: "center",
-    padding: 16,
-    borderRadius: 12,
+    padding: 20,
+    borderRadius: 16,
     marginBottom: 12,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.06,
+    shadowRadius: 8,
+    elevation: 4,
   },
   featureIcon: {
-    width: 48,
-    height: 48,
-    borderRadius: 12,
+    width: 52,
+    height: 52,
+    borderRadius: 16,
     alignItems: "center",
     justifyContent: "center",
     marginRight: 16,
+    shadowColor: "#000",
+    shadowOffset: {
+      width: 0,
+      height: 1,
+    },
+    shadowOpacity: 0.1,
+    shadowRadius: 3,
+    elevation: 2,
   },
   featureTextContainer: {
     flex: 1,
   },
   featureTitle: {
-    fontSize: 16,
+    fontSize: 17,
     fontWeight: "600",
-    marginBottom: 4,
+    marginBottom: 6,
+    letterSpacing: -0.3,
   },
   featureDescription: {
     fontSize: 14,
     opacity: 0.8,
+    lineHeight: 20,
+    letterSpacing: -0.1,
   },
 });

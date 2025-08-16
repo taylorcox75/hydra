@@ -21,7 +21,7 @@ export default function MaterialTabIcon({
         styles.container,
         {
           backgroundColor: focused 
-            ? `${theme.iconPrimary}15` 
+            ? (theme.systemModeStyle === "dark" ? "rgba(34, 130, 254, 0.08)" : "rgba(34, 130, 254, 0.12)")
             : "transparent",
           borderRadius: size * 0.6,
           paddingHorizontal: size * 0.3,

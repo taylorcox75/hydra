@@ -22,9 +22,11 @@ export default function SectionTitle({ text }: { text: string }) {
 
 const styles = StyleSheet.create({
   title: {
-    marginTop: 15,
-    marginBottom: 10,
-    marginHorizontal: 25,
-    fontSize: 14,
+    marginTop: 18,
+    marginBottom: 12,
+    marginHorizontal: 20,
+    fontSize: 13,
+    fontWeight: "600",
+    letterSpacing: 1.2,
   },
 });

@@ -59,7 +59,9 @@ export default function List({ items, title, containerStyle }: ListProps) {
                 style={[
                   styles.iconMargin,
                   {
-                    backgroundColor: `${theme.iconPrimary}10`,
+                    backgroundColor: theme.systemModeStyle === "dark" 
+                      ? "rgba(34, 130, 254, 0.06)"
+                      : "rgba(34, 130, 254, 0.10)",
                   },
                 ]}
               >
